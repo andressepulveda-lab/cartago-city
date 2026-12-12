@@ -1,0 +1,19 @@
+{
+  "name": "cartago-city",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host --strictPort --port 4173",
+    "bake-map": "python3 scripts/bake_map.py"
+  },
+  "dependencies": {
+    "phaser": "^3.88.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.6"
+  }
+}

@@ -1,0 +1,15 @@
+Extracto de OpenStreetMap usado para hornear el mapa.
+
+© colaboradores de OpenStreetMap. Licencia ODbL 1.0.
+https://www.openstreetmap.org/copyright
+
+Descargado el 11 de diciembre de 2026 desde
+https://api.openstreetmap.org/api/0.6/map
+bbox: oeste -75.928, sur 4.740, este -75.898, norte 4.764
+(centro de Cartago, Valle del Cauca, incluyendo la Plaza de Bolívar,
+la Casa del Virrey, la catedral, la galería, el río La Vieja,
+el Puente Bolívar y el Santiago Plaza).
+
+Para volver a generar public/map/cartago.json:
+
+  python3 scripts/bake_map.py

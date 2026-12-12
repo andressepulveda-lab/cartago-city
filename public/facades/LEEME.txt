@@ -1,0 +1,28 @@
+Fotos de fachada
+================
+
+Suelte aquí una imagen y recargue el juego. Si el archivo existe,
+reemplaza el dibujo de ese lugar. Si no existe, no pasa nada:
+sigue el dibujo de relleno.
+
+Nombre exacto del archivo (sirve .png, .jpg, .jpeg o .webp):
+
+  plaza-de-bolivar.png
+  casa-del-virrey.png
+  catedral.png
+  galeria.png
+  puente.png
+  coliseo.png
+  alcaldia.png
+  parque-isleta.png
+  san-jorge.png
+  santiago-plaza.png
+  pantalla-charla.png
+
+La última no es una fachada: es la imagen de la pantalla del
+auditorio del Santiago Plaza. Si pone una diapositiva ahí,
+se ve en la tarima.
+
+Recomendado: fotos horizontales, de día, sin personas reconocibles
+en primer plano. El juego las muestra como un aviso junto al lugar
+(y la del auditorio, dentro de la pantalla).

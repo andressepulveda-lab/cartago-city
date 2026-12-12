@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#c4491d" />
+    <title>Cartago City</title>
+    <link rel="icon" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="fade"></div>
+
+    <div id="menu">
+      <div class="sheet">
+        <p class="kicker">Villa de Robledo · Valle del Cauca</p>
+        <h1>Cartago City</h1>
+        <p class="lede">
+          Un paseo por las calles de verdad: del pandebono al puente, y del puente a la tarima del Santiago Plaza.
+        </p>
+        <div class="actions">
+          <button id="play-story" class="primary" disabled>Jugar la historia</button>
+          <button id="play-free" disabled>Paseo libre</button>
+          <button id="how" type="button">Cómo se juega</button>
+        </div>
+        <p id="load-note">Armando las calles de Cartago…</p>
+        <section id="howto" hidden>
+          <h2>Controles</h2>
+          <p><strong>Teclado.</strong> Flechas o WASD para caminar. En la moto o el carro, arriba acelera, abajo frena y los lados giran.</p>
+          <p><strong>E</strong> monta, baja, recoge, entrega o entra. <strong>Espacio</strong> es la bocina.</p>
+          <p><strong>Celular.</strong> Palanca a la izquierda. Botones Acción y Bocina a la derecha.</p>
+          <p>Hay motos y carros parqueados. El tránsito no dispara: cobra multa. El último mandado termina en el auditorio del Santiago Plaza.</p>
+        </section>
+        <footer>
+          <p>Hecho para la charla de Andrés Sepúlveda. Juego original, sin afiliación con otras sagas de autos.</p>
+          <p>Mapa © colaboradores de OpenStreetMap, licencia ODbL.</p>
+        </footer>
+      </div>
+    </div>
+
+    <div id="hud" hidden>
+      <header id="top">
+        <div id="money" class="panel">$ 20.000</div>
+        <div id="mission" class="panel">
+          <div id="mission-title">Cartago</div>
+          <div id="mission-obj">Pasee sin afán</div>
+        </div>
+        <div id="status" class="panel">
+          <div id="stars" aria-label="Nivel de tránsito"></div>
+          <div id="timer"></div>
+          <div id="speed"></div>
+          <button id="sound" type="button">Sonido</button>
+          <button id="mandados" type="button" hidden>Mandados</button>
+        </div>
+      </header>
+      <div id="toast" hidden></div>
+      <div id="arrow" hidden>
+        <span id="arrow-ico">➤</span>
+        <span id="arrow-txt"></span>
+      </div>
+      <div id="minimap-wrap" class="panel">
+        <canvas id="minimap" width="168" height="134"></canvas>
+        <div id="place">Cartago</div>
+      </div>
+      <p id="hint"></p>
+      <p id="credit">Mapa © colaboradores de OpenStreetMap (ODbL)</p>
+      <div id="touch">
+        <div id="stick-zone" aria-hidden="true">
+          <div id="stick"><div id="knob"></div></div>
+        </div>
+        <div id="buttons">
+          <button id="btn-horn" type="button">Bocina</button>
+          <button id="btn-action" type="button">Acción</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal" hidden>
+      <div class="sheet" id="modal-card" role="dialog" aria-modal="true">
+        <p class="kicker" id="modal-kicker"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-body"></p>
+        <div id="modal-actions" class="actions"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
