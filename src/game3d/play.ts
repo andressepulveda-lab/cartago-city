@@ -36,10 +36,12 @@ import { missions } from "../game/missions"
 import { session, toast } from "../game/session"
 import { world } from "../game/world"
 import { makeBench, makeCable, makeLamp, makeMonument, makeMoto, makePalm, makePole, makeSign, makeTree, makeWalker, stepWalker } from "./actors"
-import { buildCityVisuals, paintFacade, type FacadeAnchor } from "./citymesh"
+import { buildCityVisuals, type FacadeAnchor } from "./citymesh"
 import { cloneModel, loadKit, type Kit } from "./models"
 import { buildRoom, onStage, roomBlocked } from "./room"
 import { prepareSplatHooks } from "./splats"
+import { applyFacadeTexture, bindFacades, listFacadeIds, setDefaultFacade } from "./facades"
+import { streetViewHoldsWorld, tickStreetView } from "../streetview/runtime"
 
 export const look = {
   night: false,
@@ -178,7 +180,8 @@ export async function boot3d(canvasParent: HTMLElement) {
   city = built.group
   scene.add(city)
   await prepareSplatHooks(scene, world.landmarks)
-  await loadFacadePhotos(built.anchors)
+  bindFacades(city, built.anchors)
+  void loadFacadePhotos(built.anchors)
 
   kit = await loadKit()
   const start = world.landmark("bolivar")
@@ -246,6 +249,8 @@ export async function boot3d(canvasParent: HTMLElement) {
   if (new URLSearchParams(location.search).has("dev")) {
     const hook = window as unknown as { __cartago?: unknown }
     hook.__cartago = {
+      applyFacadeTexture, listFacadeIds,
+      facadeCount: (id: string) => city.children.filter(m => m.name === "fachada-" + id).length,
       teleport: (x: number, z: number) => {
         px = x
         pz = z
@@ -326,6 +331,8 @@ function applyLook() {
 function frame() {
   const dt = Math.min(0.05, clock.getDelta())
   audio.tickMusic(dt)
+  tickStreetView({ x: px, z: pz, playing: started && !inside, blocked: session.paused || session.modal !== null })
+  if (streetViewHoldsWorld()) return
   if (started && session.ensureRide) {
     session.ensureRide = false
     offerMoto()
@@ -1019,12 +1026,10 @@ function refreshPrompt() {
 }
 
 async function loadFacadePhotos(anchors: FacadeAnchor[]) {
-  for (const anchor of anchors) {
+  await Promise.all(anchors.map(async anchor => {
     const image = await findFacade(anchor.facade)
-    if (!image) continue
-    const mesh = paintFacade(anchor, image)
-    if (mesh) city.add(mesh)
-  }
+    if (image) setDefaultFacade(anchor.facade, image)
+  }))
 }
 
 function findFacade(id: string) {

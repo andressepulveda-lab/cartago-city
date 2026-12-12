@@ -7,9 +7,15 @@ export const controls = {
 
 const keys = new Set<string>()
 
-export function attachKeyboard() {
+export function releaseControls() {
+  keys.clear()
+  controls.x = controls.y = 0
+  controls.actionEdge = controls.hornEdge = false
+}
+
+export function attachKeyboard(suspended: () => boolean = () => false) {
   window.addEventListener("keydown", (e) => {
-    if (e.repeat) return
+    if (suspended() || e.repeat) return
     if (e.code === "KeyE" || e.code === "Enter") {
       controls.actionEdge = true
       e.preventDefault()

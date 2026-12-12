@@ -9,12 +9,16 @@ Está hecho para la charla de Andrés Sepúlveda. Es un juego original: no usa n
 ## Cómo se juega
 
 1. Abra el juego y pulse **Jugar la historia**. Son seis mandados cortos, del pandebono hasta la tarima del Santiago Plaza. **Paseo libre** deja la ciudad abierta y, con el botón Mandados, se puede elegir uno solo.
-2. En el computador: flechas o WASD. En la moto o el carro, arriba acelera, abajo frena y los lados giran. **E** monta, baja, recoge, entrega o entra. **Espacio** es la bocina.
+2. En el computador: flechas o WASD. En la moto o el carro, arriba acelera, abajo frena y los lados giran. **E** monta, baja, recoge, entrega o entra. **Espacio** es la bocina. **V**, junto a un lugar emblemático, abre Street View si hay clave.
 3. En el celular: palanca a la izquierda, botones **Acción** y **Bocina** a la derecha.
 4. Hay motos y carros parqueados (no se «roban» los que van por la calle). El tránsito no dispara: si lo alcanza, cobra una multa de $ 10.000.
 5. La flecha amarilla apunta al objetivo. El último mandado, **Llega a la charla a tiempo**, entra por la fachada del Santiago Plaza (calle 14) y termina de pie en la tarima del auditorio.
 
 El crédito permanece en pantalla: calles © OpenStreetMap (ODbL). El cielo, el farol y las texturas de muro y teja son de Poly Haven (CC0). Los carros son de Kenney (CC0). El detalle está en `CREDITS.md`.
+
+## Calle real (Street View)
+
+Junto a la plaza, la catedral, el puente y los demás lugares con nombre, **V** abre un panel con el panorama de Google Street View. **Esc** o **V** lo cierra y el paseo sigue donde iba. Sin clave, el juego se juega igual y el panel dice que Street View no está configurado. Cómo poner la clave, sin subirla al repositorio, está en [`docs/GROKBOT_STREETVIEW.md`](docs/GROKBOT_STREETVIEW.md).
 
 ## Cómo correrlo en el computador
 
@@ -44,7 +48,7 @@ En Vercel, con el repositorio conectado:
 
 - Comando de build: `npm run build`
 - Carpeta de salida: `dist`
-- No hace falta variables de entorno.
+- No hace falta variables de entorno para jugar. La de Street View es opcional; si se usa, hay que restringirla por referrer HTTP. El detalle está en `docs/GROKBOT_STREETVIEW.md`.
 
 Desde la terminal, en esta carpeta, también vale:
 

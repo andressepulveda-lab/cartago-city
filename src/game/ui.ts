@@ -20,7 +20,7 @@ function el<T extends HTMLElement>(id: string) {
 export const ui = {
   mount(next: Host) {
     host = next
-    attachKeyboard()
+    attachKeyboard(() => document.body.classList.contains("streetview-open"))
     bindMenu()
     bindHud()
     bindTouch()
