@@ -1,0 +1,140 @@
+/*
+  Panel de Street View. El visor oficial pinta su logo y su atribución
+  dentro de #sv-pano. Estas reglas no los tapan ni los ocultan: no hay
+  reglas para .gm-style-cc, .gmnoscreen ni para los enlaces de Google.
+*/
+
+#streetview-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  background: #1c2430;
+  color: #f6efe2;
+  pointer-events: auto;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+#streetview-root[hidden],
+#streetview-chip[hidden],
+#sv-status[hidden] {
+  display: none !important;
+}
+
+.sv-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 10px;
+  background: #241814;
+  border-bottom: 3px solid #c4491d;
+}
+
+.sv-kicker {
+  margin: 0 0 2px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f2c14e;
+}
+
+#sv-title {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.1;
+}
+
+#sv-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.88;
+}
+
+.sv-close {
+  font: inherit;
+  flex: none;
+  border: 2px solid #f6efe2;
+  background: #c4491d;
+  color: #fffaf2;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#sv-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+#sv-pano {
+  position: absolute;
+  inset: 0;
+  background: #1c2430;
+}
+
+#sv-status {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #241814;
+  text-align: center;
+}
+
+#sv-status p {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sv-legal {
+  margin: 0;
+  padding: 8px 14px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  background: #241814;
+  color: #f6efe2;
+}
+
+#streetview-chip {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  top: 78px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  border: 2px solid #241814;
+  background: #f2c14e;
+  color: #241814;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#streetview-chip strong {
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .sv-bar { flex-direction: column; }
+  #streetview-chip { top: 132px; font-size: 13px; }
+}
