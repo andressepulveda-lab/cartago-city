@@ -107,3 +107,34 @@ Calles, río, parques y lugares: © colaboradores de OpenStreetMap, licencia ODb
 https://www.openstreetmap.org/copyright
 
 El juego no copia arte, música ni marcas de terceros. Los dibujos de la moto, el carro y la gente son figuras simples hechas en el código.
+
+## 10:20 a. m. — Fase 2: realismo, en tres dimensiones
+
+La versión de arriba (la 2D) se dejó intacta en su rama: ya está publicada. Esta fase vive en otra rama, `cursor/cartago-3d-2095`. El motor pasó de Phaser a Three.js. La cámara va detrás del personaje, como en una persecución. Los mandados, la moto, el carro, el tránsito y el auditorio del Santiago Plaza siguen igual. En el computador y el proyector se usa calidad alta (sombras más nítidas). En el celular, calidad baja. Hay un botón para cambiar, y otro para día y noche.
+
+Qué se intentó para el suelo, y qué no se pudo:
+
+- Los mosaicos 3D de Google no cubren Colombia, así que no sirven.
+- Las fotos aéreas de Esri o Mapbox no se pueden incrustar en el juego.
+- Se eligió la ortofoto del IGAC de Cartago, a 10 cm por pixel, licencia CC BY 4.0. El servicio es `orto76147cartago` en mapas2.igac.gov.co, coordenadas del origen nacional (EPSG:9377). La ficha del servicio sí respondió. La descarga de la imagen (`exportImage`), en baldosas chiquitas y con reintentos, se quedó callada: la conexión abre y no llega ni un byte. Por eso el suelo no es la foto aérea. Es un dibujo limpio hecho con las calles, parques y el río de OpenStreetMap, en baldosas WebP (`public/ground/`). En pantalla se dice con todas las letras. Si el IGAC vuelve a responder, esas baldosas se pueden reemplazar sin cambiar el juego.
+
+Los edificios salen de las mismas huellas del mapa: las de verdad donde OpenStreetMap las tiene, y las manzanas de relleno en el centro, donde casi no hay edificios dibujados. Se levantan a una altura de uno a tres pisos (el centro es más bajo, colonial). La catedral y el Santiago Plaza son más altos. Los muros llevan ventanas y pañete; los techos, teja. Cuando lleguen las fotos, cada una va en `public/facades/<id>/fachada.jpg` y se pega en la cara que da a la calle. Hasta entonces el muro es genérico.
+
+En esa primera pasada 3D los árboles, la moto y la gente eran figuras hechas en código. La luz era sol, sombra y niebla. El detalle de las licencias está en `CREDITS.md`.
+
+## Fase 2b — otra pasada solo de imagen
+
+Los mandados, las velocidades, el tránsito y el auditorio no se tocaron. Lo que cambió es cómo se ve.
+
+- El cielo es un HDRI de Poly Haven (`kloofendal_43d_clear_puresky`, CC0). Ilumina la ciudad (IBL) y se ve de fondo. El tono es ACES. En calidad alta hay oclusión ambiental (SSAO) y, de noche, un bloom suave. En calidad baja eso se apaga: sombras más chicas, menos postes y sin pases extra, para que el teléfono aguante. La cámara de persecución quedó más baja.
+- Las manzanas grandes ya no son un solo bloque con un techo plano. El borde se parte en lotes de ancho y altura distintos (uno a tres pisos), con un hueco entre casa y casa. El pañete usa la textura `plastered_wall` de Poly Haven, teñida en varios colores. Cada frente lleva ventanas con reja, puerta de madera, alero y, en algunos, balcón. El techo usa la teja `roof_tiles_14`. Por el centro hay letreros de café, pan, droguería, miscelánea, arepas, celulares y barbería.
+- La Plaza de Bolívar tiene césped, andenes en cruz, un círculo central, bancas, palmas, árboles de hoja ancha, faroles y un monumento (pedestal y figura de bronce, sin retrato de una persona viva).
+- Las calles llevan asfalto, andén, línea de carril, sardinel pintado en el suelo, faroles de Poly Haven (`street_lamp_01`), postes de luz y, en calidad alta, cables entre postes.
+- Carros, taxi, bus (el modelo es un camión, hace de chiva) y la patrulla salen del Car Kit de Kenney, CC0. Se buscó un glTF fotorrealista de moto trail, de carro y de gente animada (Poly Haven no tiene vehículos; los paquetes de Quaternius en Google Drive estaban bloqueados por cupo; Mixamo pide cuenta). La moto es una trail armada en el juego: ruedas altas, tanque, asiento largo, escape y faro. La gente camina con un ciclo simple de brazos y piernas, también hecho aquí. Los árboles de Poly Haven pesan entre 60 y 200 MB el modelo completo (la versión «1k» igual trae esa malla), así que no se empaquetaron: palmas y copas son láminas pintadas, que se leen de lejos sin tumbar el celular.
+- El suelo se volvió a hornear: tierra fuera de la calle, andenes, asfalto y la plaza. Sigue sin ser la ortofoto.
+
+Se volvió a pedir la ortofoto del IGAC, esta vez en su sistema nativo (EPSG:9377, wkid 9377), con la extensión que dio el servicio (xmin 4664663, ymin 2067342, xmax 4688076, ymax 2090765) y imágenes de 256 y 128 píxeles. Las dos respuestas fueron HTTP 503, una página que dice que se acabó el tiempo de espera. No se insistió más: desde otras redes también se queda colgado. El suelo del juego no incluye esa foto.
+
+Las capturas nuevas están en `media/capturas-3d/` (plaza, moto, calle, auditorio) y el video corto es `media/capturas-3d/juego.webm`.
+
+Quedan ganchos para, más adelante, soltar un escaneo de puntos (un «gaussian splat») de tres o cuatro lugares. La carpeta es `public/splats/` y el código está en `src/game3d/splats.ts`. Hoy el gancho existe y no carga el visor, para no sumar otra librería a la charla.

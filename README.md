@@ -1,12 +1,20 @@
-# Cartago City
+# Cartago City (versión 3D)
 
-Juego original de navegador, inspirado en el estilo de los juegos de mundo abierto, ambientado en Cartago, Valle del Cauca. Se hizo para una charla sobre inteligencia artificial. No usa nombres, logos, música ni arte de otras sagas de autos. Los personajes son inventados y no hay retratos de personas reales.
+Esta rama es la ciudad en tres dimensiones, con la cámara detrás del personaje. La versión vista desde arriba sigue en la otra rama y no se tocó.
 
-La versión publicada está en [https://cartago-city-ibusu.vercel.app](https://cartago-city-ibusu.vercel.app).
+Un juego de navegador para recorrer el centro de Cartago, Valle del Cauca. Las calles salen de OpenStreetMap. Sirve sin internet después de cargarlo, en el computador y en el celular. En el proyector use **Calidad alta**. En el teléfono, **Calidad baja**.
 
-Esta rama `main` es la versión vista desde arriba (Phaser). La rama [`version-3d`](https://github.com/andressepulveda-lab/cartago-city/tree/version-3d) es la misma ciudad en tres dimensiones, con la cámara detrás del personaje (Three.js).
+Está hecho para la charla de Andrés Sepúlveda. Es un juego original: no usa nombres, logos ni música de otras sagas de autos.
 
-Lo hizo Andrés Sepúlveda con ayuda de IA.
+## Cómo se juega
+
+1. Abra el juego y pulse **Jugar la historia**. Son seis mandados cortos, del pandebono hasta la tarima del Santiago Plaza. **Paseo libre** deja la ciudad abierta y, con el botón Mandados, se puede elegir uno solo.
+2. En el computador: flechas o WASD. En la moto o el carro, arriba acelera, abajo frena y los lados giran. **E** monta, baja, recoge, entrega o entra. **Espacio** es la bocina.
+3. En el celular: palanca a la izquierda, botones **Acción** y **Bocina** a la derecha.
+4. Hay motos y carros parqueados (no se «roban» los que van por la calle). El tránsito no dispara: si lo alcanza, cobra una multa de $ 10.000.
+5. La flecha amarilla apunta al objetivo. El último mandado, **Llega a la charla a tiempo**, entra por la fachada del Santiago Plaza (calle 14) y termina de pie en la tarima del auditorio.
+
+El crédito permanece en pantalla: calles © OpenStreetMap (ODbL). El cielo, el farol y las texturas de muro y teja son de Poly Haven (CC0). Los carros son de Kenney (CC0). El detalle está en `CREDITS.md`.
 
 ## Cómo correrlo en el computador
 
@@ -26,17 +34,25 @@ npm run build
 npm run preview
 ```
 
-`npm run build` tiene que terminar sin errores. El sitio estático queda en la carpeta `dist/`. No hace falta base de datos, servidor ni variables de entorno.
+`npm run build` tiene que terminar sin errores. El sitio estático queda en la carpeta `dist/`.
 
-## Controles
+## Cómo publicarlo (por ejemplo en Vercel)
 
-1. Abra el juego y pulse **Jugar la historia**. Son seis mandados cortos, del pandebono hasta la tarima del Santiago Plaza. **Paseo libre** deja la ciudad abierta y, con el botón Mandados, se puede elegir uno solo.
-2. En el computador: flechas o WASD para caminar. En la moto o el carro, arriba acelera, abajo frena y los lados giran. **E** monta, baja, recoge, entrega o entra. **Espacio** es la bocina.
-3. En el celular: palanca a la izquierda, botones **Acción** y **Bocina** a la derecha.
-4. Hay motos y carros parqueados (no se toman los que van por la calle). El tránsito no dispara: si lo alcanza, cobra una multa de $ 10.000.
-5. La flecha amarilla apunta al objetivo. El último mandado, **Llega a la charla a tiempo**, entra por la fachada del Santiago Plaza (calle 14) y termina de pie en la tarima del auditorio.
+El juego no tiene base de datos ni servidor propio. Cualquier hosting de archivos estáticos sirve.
 
-El crédito del mapa permanece en pantalla: © colaboradores de OpenStreetMap (ODbL).
+En Vercel, con el repositorio conectado:
+
+- Comando de build: `npm run build`
+- Carpeta de salida: `dist`
+- No hace falta variables de entorno.
+
+Desde la terminal, en esta carpeta, también vale:
+
+```bash
+npx vercel
+```
+
+La primera vez pregunta el equipo y el nombre del proyecto. Un segundo `npx vercel --prod` lo deja en la dirección definitiva.
 
 ## Cómo poner fotos reales
 
@@ -77,10 +93,8 @@ Hace falta Python 3 con NumPy. Pillow es opcional y solo sirve para regenerar `m
 
 Las manzanas marcadas como generadas en el JSON no están medidas en OpenStreetMap: el centro casi no tiene edificios dibujados, así que el script cierra cada cuadra con las calles reales y rellena el lote. Los lugares con nombre, el río, los parques y el Santiago Plaza sí usan el contorno del mapa. El auditorio no existe en OpenStreetMap; es una sala original (tarima, sillas, pantalla) para la charla.
 
-La historia de esas decisiones está en `DEVLOG.md`.
+La historia de esas decisiones, con los tropiezos, está en `DEVLOG.md`.
 
-## Licencia
+## Aviso
 
-MIT. Copyright (c) 2026 Andrés Sepúlveda. El texto completo está en `LICENSE`.
-
-El mapa es de los colaboradores de OpenStreetMap y sigue bajo la licencia ODbL, aparte de este código.
+Juego original, hecho para una demostración en público. No está afiliado a Rockstar ni a ninguna otra saga de autos, y no usa su arte, su música ni sus marcas. Los personajes (doña Maruja, la moto rayada) son inventados. No hay retratos de personas reales.

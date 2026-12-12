@@ -1,28 +1,34 @@
-Fotos de fachada
-================
+Fotos de fachada — versión 3D
+==============================
 
-Suelte aquí una imagen y recargue el juego. Si el archivo existe,
-reemplaza el dibujo de ese lugar. Si no existe, no pasa nada:
-sigue el dibujo de relleno.
+Suelte la foto en una carpeta con el id del lugar y recargue.
+Si el archivo existe, se pega en la cara del edificio que da
+a la calle (o, si el lugar no es un edificio, en un plano
+junto al punto). Si no existe, sigue el muro genérico.
 
-Nombre exacto del archivo (sirve .png, .jpg, .jpeg o .webp):
+Carpetas (el id es el nombre de la carpeta):
 
-  plaza-de-bolivar.png
-  casa-del-virrey.png
-  catedral.png
-  galeria.png
-  puente.png
-  coliseo.png
-  alcaldia.png
-  parque-isleta.png
-  san-jorge.png
-  santiago-plaza.png
-  pantalla-charla.png
+  public/facades/plaza-de-bolivar/fachada.jpg
+  public/facades/casa-del-virrey/fachada.jpg
+  public/facades/catedral/fachada.jpg
+  public/facades/galeria/fachada.jpg
+  public/facades/puente/fachada.jpg
+  public/facades/santiago-plaza/fachada.jpg
+  public/facades/coliseo/fachada.jpg
+  public/facades/alcaldia/fachada.jpg
+  public/facades/parque-isleta/fachada.jpg
+  public/facades/san-jorge/fachada.jpg
 
-La última no es una fachada: es la imagen de la pantalla del
-auditorio del Santiago Plaza. Si pone una diapositiva ahí,
-se ve en la tarima.
+También sirve fachada.png o fachada.webp.
+Opcional: costado.jpg para un segundo lado (reservado).
 
-Recomendado: fotos horizontales, de día, sin personas reconocibles
-en primer plano. El juego las muestra como un aviso junto al lugar
-(y la del auditorio, dentro de la pantalla).
+Formato: foto horizontal de la fachada, de día, sin personas
+reconocibles en primer plano. Cualquier tamaño; se ve mejor
+entre 1024 y 2048 pixeles de ancho.
+
+La pantalla del auditorio, si quiere su propia diapositiva:
+
+  public/facades/pantalla-charla.png
+
+(ese nombre suelto, sin carpeta, es el de la versión anterior
+y el juego 3D también lo puede usar más adelante).

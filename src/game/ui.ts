@@ -1,4 +1,3 @@
-import Phaser from "phaser"
 import { audio } from "./audio"
 import { pesos, reloj } from "./format"
 import { attachKeyboard, controls } from "./input"
@@ -6,7 +5,8 @@ import { STORY, missions } from "./missions"
 import { session } from "./session"
 import { world } from "./world"
 
-let game: Phaser.Game | null = null
+type Host = { start(mode: "story" | "free"): void }
+let host: Host | null = null
 let shownModal: typeof session.modal = null
 let stickPointer: number | null = null
 let stickOrigin = { x: 0, y: 0 }
@@ -18,8 +18,8 @@ function el<T extends HTMLElement>(id: string) {
 }
 
 export const ui = {
-  mount(g: Phaser.Game) {
-    game = g
+  mount(next: Host) {
+    host = next
     attachKeyboard()
     bindMenu()
     bindHud()
@@ -49,13 +49,11 @@ function bindMenu() {
 }
 
 function start(mode: "story" | "free") {
-  if (!game || !session.ready) return
+  if (!host || !session.ready) return
   audio.unlock()
   el("menu").hidden = true
   el("hud").hidden = false
-  if (game.scene.isActive("auditorio") || game.scene.isSleeping("auditorio")) game.scene.stop("auditorio")
-  if (game.scene.isActive("city") || game.scene.isSleeping("city")) game.scene.stop("city")
-  game.scene.start("city", { mode })
+  host.start(mode)
 }
 
 function bindHud() {

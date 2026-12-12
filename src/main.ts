@@ -1,22 +1,22 @@
-import Phaser from "phaser"
 import "./style.css"
-import { Auditorio } from "./game/auditorio"
-import { Boot } from "./game/boot"
-import { City } from "./game/city"
+import { world, type MapFile } from "./game/world"
 import { ui } from "./game/ui"
+import { begin, boot3d } from "./game3d/play"
 
-const game = new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: "game",
-  backgroundColor: "#d7c49a",
-  banner: false,
-  scale: {
-    mode: Phaser.Scale.RESIZE,
-    width: window.innerWidth,
-    height: window.innerHeight,
-  },
-  render: { antialias: true, powerPreference: "high-performance" },
-  scene: [Boot, City, Auditorio],
-})
+const parent = document.getElementById("game")
+if (!parent) throw new Error("falta el lienzo")
 
-ui.mount(game)
+void boot()
+
+async function boot() {
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}map/cartago.json`)
+    if (!res.ok) throw new Error("No se pudo leer el mapa.")
+    world.init((await res.json()) as MapFile)
+    await boot3d(parent!)
+    ui.mount({ start: begin })
+    ui.setReady()
+  } catch (err) {
+    ui.setError(err instanceof Error ? err.message : "No se pudo abrir la ciudad.")
+  }
+}

@@ -1,0 +1,23 @@
+Escaneos gaussianos (fase posterior)
+====================================
+
+Aquí se pueden soltar nubes de puntos de 3 o 4 lugares
+(Spark / three.js), sin rehacer la ciudad.
+
+1. Copie el archivo, por ejemplo `catedral.spz` o `catedral.ksplat`,
+   en esta carpeta.
+2. Añada una línea en manifest.json:
+
+   [
+     { "id": "catedral", "file": "catedral.spz" }
+   ]
+
+   El id es el de la fachada (vea public/facades/LEEME.txt).
+3. El juego crea un grupo vacío llamado splat:<id> en la
+   coordenada del lugar (src/game3d/splats.ts). Ahí se monta
+   el splat cuando se conecte la librería. Hoy el gancho
+   queda listo y no carga el visor, para no exigir esa
+   dependencia en la charla.
+
+Lugares pensados para un escaneo: catedral, casa-del-virrey,
+santiago-plaza, galeria.

@@ -1,0 +1,67 @@
+{
+  "source": "procedural-osm",
+  "igac": false,
+  "note": "exportImage del IGAC no respondió; el suelo se dibujó con las calles de OpenStreetMap.",
+  "metersPerPixel": 0.8,
+  "tilePx": 2048,
+  "tileMeters": 1638.4,
+  "cols": 3,
+  "rows": 2,
+  "origin": "esquina noroeste, x al este, y al sur",
+  "tiles": [
+    {
+      "file": "suelo_0_0.webp",
+      "col": 0,
+      "row": 0,
+      "originX": 0.0,
+      "originY": 0.0,
+      "width": 1638.4,
+      "height": 1638.4
+    },
+    {
+      "file": "suelo_1_0.webp",
+      "col": 1,
+      "row": 0,
+      "originX": 1638.4,
+      "originY": 0.0,
+      "width": 1638.4,
+      "height": 1638.4
+    },
+    {
+      "file": "suelo_2_0.webp",
+      "col": 2,
+      "row": 0,
+      "originX": 3276.8,
+      "originY": 0.0,
+      "width": 52.8,
+      "height": 1638.4
+    },
+    {
+      "file": "suelo_0_1.webp",
+      "col": 0,
+      "row": 1,
+      "originX": 0.0,
+      "originY": 1638.4,
+      "width": 1638.4,
+      "height": 1029.6
+    },
+    {
+      "file": "suelo_1_1.webp",
+      "col": 1,
+      "row": 1,
+      "originX": 1638.4,
+      "originY": 1638.4,
+      "width": 1638.4,
+      "height": 1029.6
+    },
+    {
+      "file": "suelo_2_1.webp",
+      "col": 2,
+      "row": 1,
+      "originX": 3276.8,
+      "originY": 1638.4,
+      "width": 52.8,
+      "height": 1029.6
+    }
+  ]
+}
