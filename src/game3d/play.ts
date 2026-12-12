@@ -40,6 +40,7 @@ import { buildCityVisuals, paintFacade, type FacadeAnchor } from "./citymesh"
 import { cloneModel, loadKit, type Kit } from "./models"
 import { buildRoom, onStage, roomBlocked } from "./room"
 import { prepareSplatHooks } from "./splats"
+import { streetViewHoldsWorld, tickStreetView } from "../streetview/runtime"
 
 export const look = {
   night: false,
@@ -326,11 +327,12 @@ function applyLook() {
 function frame() {
   const dt = Math.min(0.05, clock.getDelta())
   audio.tickMusic(dt)
+  tickStreetView({ x: px, z: pz, playing: started && !inside, blocked: session.paused || session.modal !== null })
   if (started && session.ensureRide) {
     session.ensureRide = false
     offerMoto()
   }
-  if (started && !session.paused) {
+  if (started && !session.paused && !streetViewHoldsWorld()) {
     const action = takeAction()
     const horn = takeHorn()
     if (inside) moveInside(dt, action)
