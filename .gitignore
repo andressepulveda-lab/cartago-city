@@ -6,3 +6,9 @@ dist
 .env
 .env.*
 !.env.example
+
+# Imágenes de Street View solo para la charla: nunca se versionan
+public/private-facades/
+private-facades/
+cartago-private-build/
+__pycache__/

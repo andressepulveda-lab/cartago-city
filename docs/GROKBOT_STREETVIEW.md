@@ -122,3 +122,47 @@ await applyFacadeTexture("virrey", null)
 - `bestAnchor()` estima un plano por hito. `paintFacade()` crea un Mesh con PlaneGeometry llamado `fachada-<facade>`. Su ubicación es aproximada, especialmente en parques y puentes. Ajuste el anclaje si es necesario. No modifique el material global ni las colisiones.
 - En `src/game3d/play.ts`, `boot3d()` enlaza los planos con `bindFacades()` y dispara `loadFacadePhotos()` en segundo plano. Las fotos predeterminadas no sobrescriben una solicitud manual. El módulo libera la textura, material y geometría que sustituye.
 - Para pruebas, abra `?dev` y use `window.__cartago.listFacadeIds()`, `window.__cartago.applyFacadeTexture(id, url)` y `window.__cartago.facadeCount("casa-del-virrey")`. Tras reemplazos sucesivos debe quedar un solo plano, o cero al quitarlo.
+
+
+## Fachadas privadas de Street View (solo para la charla)
+
+Las fotos de Street View ya descargadas se pegan en las fachadas del juego 3D **sin subir ninguna imagen al repositorio**. Todo vive en `public/private-facades/`, carpeta que `.gitignore` excluye. Si la carpeta no existe (compilación pública), el juego queda exactamente igual.
+
+### Cómo funciona
+
+1. `scripts/private_facades/build.py` lee las imágenes de la máquina local (`--src`, por defecto `/workspace/cartago-streetview`: `images/` y `manifest.json`) y escribe en `public/private-facades/`:
+   - `map.json`: lugares con ancla. Se aplican con `applyFacadeTexture(id, url)` de Codex.
+   - `lm/<id>.jpg`: textura de cada lugar, recortada a la proporción del plano (el motor estira un lienzo cuadrado sobre el plano).
+   - `street.json` y `street/atlas-N.jpg`: cuadros rectificados de la planta baja de los edificios de las calles, empaquetados en atlas.
+2. `scripts/private_facades/picks.json` guarda la foto elegida a mano para cada lugar emblemático.
+3. Para las fachadas de calle, el script proyecta cada pared de edificio al mapa de Street View: busca la panorámica de afuera, a menos de 40 m, cuyo ángulo de vista apunta a la pared y sin edificios en medio. Prefiere las fotos más recientes. Luego rectifica la franja de 0,12 a 3,5 m de alto con la cámara de Street View (FOV 80, pitch 5, cámara a 2,5 m). La proyección lat/lon a x/z es la misma de `scripts/bake_map.py`.
+4. `src/streetview/facadeLoader.ts` se llama una vez desde `src/main.ts` después de `boot3d`. Si `private-facades/map.json` o `street.json` responden JSON, aplica los lugares y añade un mallado por atlas. Muestra «Imágenes © Google Street View» abajo a la izquierda. Si no hay JSON, no hace nada.
+
+### Archivos modificados o añadidos en esta etapa
+
+| Archivo | Cambio |
+| --- | --- |
+| `src/streetview/facadeLoader.ts` | nuevo: carga las fachadas privadas y muestra la atribución |
+| `src/game3d/facades.ts` | solo se añade `facadeParent()` al final (3 líneas de solo lectura). No cambia nada de lo de Codex |
+| `src/main.ts` | un import y la llamada `void loadPrivateFacades()` después de `boot3d` |
+| `.gitignore` | ignora `public/private-facades/`, `private-facades/` y `cartago-private-build/` |
+| `scripts/private_facades/build.py`, `common.py`, `picks.json` | nuevo: generador (solo código y elecciones, sin imágenes) |
+| `docs/GROKBOT_STREETVIEW.md` | esta sección |
+
+No se tocan `citymesh.ts`, `play.ts`, controles ni colisiones.
+
+### Cómo regenerar
+
+```bash
+# 1. anclas reales del juego: abrir /?dev y, en consola, window.__cartago.listFacadeIds() lista los ids;
+#    el JSON de anclas (x, z, width, height, yaw) se exporta con una línea temporal en el hook dev
+python3 scripts/private_facades/build.py --anchors anchors.json
+npm run build   # dist/ ya incluye private-facades: es la versión privada, no se despliega
+```
+
+### Límites conocidos
+
+- Los lugares dependen de los anclajes de `citymesh.ts`: los de `plaza-de-bolivar`, `galeria` y `san-jorge` salen sin edificio asociado (plano de 0,92 m), así que se omiten (`skipped` en `map.json`). El de `casa-del-virrey` toma el edificio equivocado («Casa d» coincide con «Casa de la Cultura») y queda como cartel flotante de 14 × 3,4 m.
+- Las fotos de Street View son de 640 × 640 px. Las franjas de calle son de baja resolución en primer plano.
+- Los cuadros de calle cubren solo la planta baja (0,12–3,5 m); arriba sigue la pared genérica de Codex.
+- Términos de Google: las imágenes solo se muestran en esta versión privada, con la atribución visible. No se redistribuyen.

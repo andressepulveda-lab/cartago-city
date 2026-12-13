@@ -72,3 +72,9 @@ export async function applyFacadeTexture(buildingId: string, url: string | null)
     return false
   }
 }
+
+/** Grupo de la ciudad donde viven las fachadas. Solo lectura: lo usa src/streetview/facadeLoader.ts para añadir sus cuadros. */
+export function facadeParent(): Group | null {
+  for (const slot of slots.values()) return slot.city
+  return null
+}

@@ -1,0 +1,12 @@
+{
+  "casa-del-virrey": {"file": "3CngTB_W9oKsb4q3HcTlsg_013", "cx": 0.62, "cy": 0.52, "zoom": 1.0, "note": "calle de la Casa del Virrey, fachada blanca con puerta"},
+  "catedral": {"file": "oh41OuvfPiugfH0umKleZw_157", "cx": 0.5, "cy": 0.45, "zoom": 1.0, "note": "esquina de la Catedral con columnas"},
+  "puente": {"file": "jY1rYuVkk6zcMmK_k-mU6A_297", "cx": 0.5, "cy": 0.45, "zoom": 1.0, "note": "armadura del puente Bolívar"},
+  "coliseo": {"file": "ez-bVRUh9tuElw6_dhH29w_010", "cx": 0.55, "cy": 0.52, "zoom": 0.62, "note": "Coliseo La Isleta, recorte del centro"},
+  "alcaldia": {"file": "tKRnDuxLuwgNAEc6yTpu9w_273", "cx": 0.5, "cy": 0.45, "zoom": 1.0, "note": "edificio amarillo visto desde la reja"},
+  "parque-isleta": {"file": "gTDPPXTXMVXRt3g3bTdtYw_031", "cx": 0.5, "cy": 0.5, "zoom": 1.0, "note": "ADVERTENCIA: la panorámica más cercana está a ~88 m"},
+  "santiago-plaza": {"file": "6tYiqCUrYDQenKKBDnNZZg_107", "cx": 0.5, "cy": 0.4, "zoom": 1.0, "note": "exterior del centro comercial (rueda de Chicago)"},
+  "plaza-de-bolivar": {"file": "_fnq-JWVmtRiXuXRku-gRA_122", "note": "parque Bolívar"},
+  "galeria": {"file": "rc8809xcEYw0NT9WfzlTUw_002", "note": "sin vista clara de la galería"},
+  "san-jorge": {"file": "a52W3u9gTRDRfq-iNNiLug_215", "note": "sin vista clara de la iglesia"}
+}
